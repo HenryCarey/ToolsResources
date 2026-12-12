@@ -4,7 +4,4 @@ category: 去广告
 icon: https://raw.githubusercontent.com/HenryCarey/ToolsResources/main/icon/library/QUIC.png
 
 rules:
-  - SCRIPT,quic,REJECT
-script:
-  shortcuts:
-    quic: network == 'udp' and dst_port == 443
+  - PROTOCOL,QUIC,REJECT-DROP
