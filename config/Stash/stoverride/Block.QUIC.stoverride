@@ -3,6 +3,8 @@ desc: 拦截 QUIC
 category: 去广告
 icon: https://raw.githubusercontent.com/HenryCarey/ToolsResources/main/icon/library/QUIC.png
 
+# no-track：命中的连接不记入连接列表，流量统计照常。
+# pre-matching：让 REJECT 规则在连接建立之前生效。
 rules:
   - PROTOCOL,QUIC,REJECT-DROP,no-track
   - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT,no-track,pre-matching
