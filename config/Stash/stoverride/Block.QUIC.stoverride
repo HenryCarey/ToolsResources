@@ -4,4 +4,5 @@ category: 去广告
 icon: https://raw.githubusercontent.com/HenryCarey/ToolsResources/main/icon/library/QUIC.png
 
 rules:
-  - PROTOCOL,QUIC,REJECT-DROP
+  - PROTOCOL,QUIC,REJECT-DROP,no-track
+  - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT,no-track,pre-matching
