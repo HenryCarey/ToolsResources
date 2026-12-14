@@ -1,33 +1,35 @@
+
 /**
- * GitHub CDN Redirect
- * Loon Request Script
+ * GitHub Raw CDN Redirect
+ * Loon 3.5.1+
  */
 
-const requestURL = $request.url;
-
-// 正确读取 Loon 插件对象参数
+const url = $request.url;
 const args = $argument || {};
-const cdn = args.cdn || "https://v6.gh-proxy.org/";
 
-const prefix = String(cdn).replace(/\/+$/, "");
+// 兼容对象参数和字符串参数
+const cdn = typeof args === "string"
+    ? args
+    : args.cdn;
 
-// 匹配 GitHub 下载链接
-const isGitHubDownload =
-    /^https:\/\/github\.com\/[^?#]+\/(?:releases\/download|archive)\//i.test(requestURL) ||
-    /^https:\/\/raw\.githubusercontent\.com\//i.test(requestURL);
+const prefix = String(
+    cdn || "https://v6.gh-proxy.org/"
+).replace(/\/+$/, "");
 
-if (!isGitHubDownload) {
-    console.log("[GitHub CDN] Not matched: " + requestURL);
+console.log("[GitHub Raw] Original: " + url);
+console.log("[GitHub Raw] CDN: " + prefix);
+
+// 再次检查域名
+if (!/^https:\/\/raw\.githubusercontent\.com\//i.test(url)) {
+    console.log("[GitHub Raw] Not matched");
     $done({});
 } else if (!/^https?:\/\//i.test(prefix)) {
-    console.log("[GitHub CDN] Invalid CDN: " + prefix);
+    console.log("[GitHub Raw] Invalid CDN");
     $done({});
 } else {
-    const newURL = prefix + "/" + requestURL;
+    const newURL = prefix + "/" + url;
 
-    console.log("[GitHub CDN] Redirect:");
-    console.log("Original: " + requestURL);
-    console.log("Target: " + newURL);
+    console.log("[GitHub Raw] Redirect: " + newURL);
 
     $done({
         url: newURL
