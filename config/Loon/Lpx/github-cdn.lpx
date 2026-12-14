@@ -11,4 +11,4 @@ enabled = switch,true,type=boolean,tag=启用 GitHub 加速
 cdn = select,"https://v6.gh-proxy.org/","https://ghfast.top/","https://ghproxy.net/","https://gh-proxy.com/",type=string,tag=CDN 节点
 
 [Script]
-request if ${enabled} == true && ${url} ~= /^https:\/\/(github\.com\/[^?#]+\/(releases\/download|archive)\/|raw\.githubusercontent\.com\/)/i then script("https://raw.githubusercontent.com/HenryCarey/ToolsResources/main/config/Loon/Script/github-cdn.js", {${cdn}}) with enable=${enabled}, tag="GitHub CDN 重定向"
+request if ${url} ~= /^https:\/\/raw\.githubusercontent\.com\//i then script("https://abc.com/js/github-cdn.js", {${cdn}}) with enable=${enabled}, tag="GitHub Raw CDN", debug=true
