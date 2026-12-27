@@ -1,0 +1,15 @@
+#!name = 修复 GitHub 429错误
+#!desc = 设置 Accept-Language 修复429错误
+#!openUrl = https://apps.apple.com/app/id1477376905
+#!homepage = https://github.com/HenryCarey/ToolsResources
+#!author = HenryCarey[https://github.com/HenryCarey]
+#!tag = 功能增强
+#!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/GitHub.png
+#!date = 2026-12-27
+
+[Rewrite]
+^https:\/\/github\.com\/ header-replace Accept-Language en-us
+^https:\/\/.*\.githubusercontent\.com\/ header-replace Accept-Language en-us
+
+[Mitm]
+hostname = github.com, *.githubusercontent.com
