@@ -1,4 +1,4 @@
-#!name = 修复 GitHub 429错误
+#!name = GitHub 修复429错误
 #!desc = 设置 Accept-Language 修复429错误
 #!openUrl = https://apps.apple.com/app/id1477376905
 #!homepage = https://github.com/HenryCarey/ToolsResources
